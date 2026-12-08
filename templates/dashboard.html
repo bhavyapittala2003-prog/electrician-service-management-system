@@ -1,0 +1,358 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Business Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/styles.css') }}">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- NAVIGATION -->
+
+        <nav>
+            <a href="/dashboard/">Dashboard</a>
+            <a href="/customers/">Customers</a>
+            <a href="/jobs/">Service Jobs</a>
+            <a href="/payments/">Payments</a>
+        </nav>
+
+
+        <!-- DASHBOARD HEADING -->
+
+        <div class="dashboard-header">
+
+            <h1>Business Dashboard</h1>
+
+            <p>
+                Welcome! Here's an overview of your electrician service business.
+            </p>
+
+        </div>
+
+
+        <!-- STATISTICS CARDS -->
+
+        <div class="dashboard-grid">
+
+            <!-- CUSTOMERS -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon icon-blue">
+                    👥
+                </div>
+
+                <h3>Total Customers</h3>
+
+                <h2>{{ total_customers }}</h2>
+
+            </div>
+
+
+            <!-- SERVICE JOBS -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon icon-purple">
+                    🔧
+                </div>
+
+                <h3>Total Service Jobs</h3>
+
+                <h2>{{ total_jobs }}</h2>
+
+            </div>
+
+
+            <!-- PENDING JOBS -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon icon-orange">
+                    ⏳
+                </div>
+
+                <h3>Pending Jobs</h3>
+
+                <h2>{{ pending_jobs }}</h2>
+
+            </div>
+
+
+            <!-- IN PROGRESS -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon icon-cyan">
+                    ⚡
+                </div>
+
+                <h3>In Progress</h3>
+
+                <h2>{{ in_progress_jobs }}</h2>
+
+            </div>
+
+
+            <!-- COMPLETED JOBS -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon icon-green">
+                    ✅
+                </div>
+
+                <h3>Completed Jobs</h3>
+
+                <h2>{{ completed_jobs }}</h2>
+
+            </div>
+
+
+            <!-- PAYMENT TRANSACTIONS -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon icon-purple">
+                    💳
+                </div>
+
+                <h3>Payment Transactions</h3>
+
+                <h2>{{ total_payments }}</h2>
+
+            </div>
+
+
+            <!-- TOTAL REVENUE -->
+
+            <div class="stat-card revenue-card">
+
+                <div class="stat-icon icon-green">
+                    💰
+                </div>
+
+                <h3>Total Revenue Collected</h3>
+
+                <h2>
+                    ₹{{ "%.2f"|format(total_revenue|float) }}
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <!-- QUICK LINKS -->
+
+        <div class="dashboard-quick-links">
+
+            <a href="/customers/" class="quick-link">
+                👥 Manage Customers
+            </a>
+
+            <a href="/jobs/" class="quick-link">
+                🔧 Manage Service Jobs
+            </a>
+
+            <a href="/payments/" class="quick-link">
+                💳 Manage Payments
+            </a>
+
+        </div>
+
+
+        <!-- RECENT SERVICE JOBS -->
+
+        <div class="dashboard-section">
+
+            <div class="section-heading">
+
+                <h2>Recent Service Jobs</h2>
+
+                <a href="/jobs/">View All Jobs →</a>
+
+            </div>
+
+
+            <div class="dashboard-table-wrapper">
+
+                <table class="dashboard-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>Job ID</th>
+                            <th>Customer</th>
+                            <th>Service Type</th>
+                            <th>Appointment Date</th>
+                            <th>Status</th>
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for job, customer in recent_jobs %}
+
+                        <tr>
+
+                            <td>#{{ job.id }}</td>
+
+                            <td>{{ customer.name }}</td>
+
+                            <td>{{ job.service_type }}</td>
+
+                            <td>
+                                {{ job.appointment_date.strftime('%d-%m-%Y') }}
+                            </td>
+
+                            <td>
+
+                                {% if job.status == "Pending" %}
+
+                                    <span class="dashboard-status pending">
+                                        Pending
+                                    </span>
+
+                                {% elif job.status == "In Progress" %}
+
+                                    <span class="dashboard-status progress">
+                                        In Progress
+                                    </span>
+
+                                {% elif job.status == "Completed" %}
+
+                                    <span class="dashboard-status completed">
+                                        Completed
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="dashboard-status">
+                                        {{ job.status }}
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="5" class="dashboard-empty">
+                                No service jobs available yet.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <!-- RECENT PAYMENTS -->
+
+        <div class="dashboard-section">
+
+            <div class="section-heading">
+
+                <h2>Recent Payments</h2>
+
+                <a href="/payments/">View All Payments →</a>
+
+            </div>
+
+
+            <div class="dashboard-table-wrapper">
+
+                <table class="dashboard-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>Payment ID</th>
+                            <th>Customer</th>
+                            <th>Service</th>
+                            <th>Amount</th>
+                            <th>Payment Method</th>
+                            <th>Date</th>
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for payment, job, customer in recent_payments %}
+
+                        <tr>
+
+                            <td>#{{ payment.id }}</td>
+
+                            <td>{{ customer.name }}</td>
+
+                            <td>{{ job.service_type }}</td>
+
+                            <td class="dashboard-amount">
+                                ₹{{ "%.2f"|format(payment.amount|float) }}
+                            </td>
+
+                            <td>{{ payment.payment_method }}</td>
+
+                            <td>
+                                {{ payment.payment_date.strftime('%d-%m-%Y') }}
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+
+                            <td colspan="6" class="dashboard-empty">
+                                No payment records available yet.
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <!-- FOOTER -->
+
+        <footer>
+            <p>Electrician Service Management System</p>
+            <p>Manage your business efficiently.</p>
+        </footer>
+
+    </div>
+
+</body>
+
+</html>

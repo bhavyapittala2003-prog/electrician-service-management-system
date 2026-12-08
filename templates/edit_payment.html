@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Payment</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/styles.css') }}">
+
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- NAVIGATION -->
+
+        <nav class="main-navigation">
+            <a href="/dashboard/">Dashboard</a>
+            <a href="/customers/">Customers</a>
+            <a href="/jobs/">Service Jobs</a>
+            <a href="/payments/">Payments</a>
+        </nav>
+
+
+        <!-- EDIT PAYMENT FORM -->
+
+        <div class="edit-payment-container">
+
+            <h1>Edit Payment</h1>
+
+            <p>Update the payment information below.</p>
+
+
+            <form
+                action="/payments/edit/{{ payment.id }}"
+                method="POST"
+                class="edit-payment-form"
+            >
+
+                <!-- SELECT SERVICE JOB -->
+
+                <div class="form-group">
+
+                    <label for="job_id">Select Service Job</label>
+
+                    <select
+                        id="job_id"
+                        name="job_id"
+                        required
+                    >
+
+                        {% for job, customer in jobs %}
+
+                            <option
+                                value="{{ job.id }}"
+                                {% if job.id == payment.job_id %}selected{% endif %}
+                            >
+
+                                Job #{{ job.id }} -
+                                {{ customer.name }} -
+                                {{ job.service_type }}
+
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <!-- PAYMENT AMOUNT -->
+
+                <div class="form-group">
+
+                    <label for="amount">Payment Amount (₹)</label>
+
+                    <input
+                        type="number"
+                        id="amount"
+                        name="amount"
+                        min="0.01"
+                        step="0.01"
+                        value="{{ payment.amount }}"
+                        placeholder="Enter payment amount"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- PAYMENT METHOD -->
+
+                <div class="form-group">
+
+                    <label for="payment_method">Payment Method</label>
+
+                    <select
+                        id="payment_method"
+                        name="payment_method"
+                        required
+                    >
+
+                        <option
+                            value="Cash"
+                            {% if payment.payment_method == "Cash" %}selected{% endif %}
+                        >
+                            Cash
+                        </option>
+
+                        <option
+                            value="UPI"
+                            {% if payment.payment_method == "UPI" %}selected{% endif %}
+                        >
+                            UPI
+                        </option>
+
+                        <option
+                            value="PhonePe"
+                            {% if payment.payment_method == "PhonePe" %}selected{% endif %}
+                        >
+                            PhonePe
+                        </option>
+
+                        <option
+                            value="Google Pay"
+                            {% if payment.payment_method == "Google Pay" %}selected{% endif %}
+                        >
+                            Google Pay
+                        </option>
+
+                        <option
+                            value="Bank Transfer"
+                            {% if payment.payment_method == "Bank Transfer" %}selected{% endif %}
+                        >
+                            Bank Transfer
+                        </option>
+
+                        <option
+                            value="Card"
+                            {% if payment.payment_method == "Card" %}selected{% endif %}
+                        >
+                            Card
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- PAYMENT DATE -->
+
+                <div class="form-group">
+
+                    <label for="payment_date">Payment Date</label>
+
+                    <input
+                        type="date"
+                        id="payment_date"
+                        name="payment_date"
+                        value="{{ payment.payment_date.strftime('%Y-%m-%d') }}"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- ACTION BUTTONS -->
+
+                <div class="edit-payment-actions">
+
+                    <button
+                        type="submit"
+                        class="save-payment-button"
+                    >
+                        Save Changes
+                    </button>
+
+                    <a
+                        href="/payments/"
+                        class="cancel-payment-button"
+                    >
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

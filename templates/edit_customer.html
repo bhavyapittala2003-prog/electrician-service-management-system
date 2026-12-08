@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Customer | Electrician Service Management</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/styles.css') }}">
+
+
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- PAGE HEADING -->
+
+        <h1>Edit Customer Details</h1>
+
+        <!-- PROFESSIONAL NAVIGATION -->
+
+        <nav class="main-navigation">
+
+            <a href="/dashboard/">
+                ▦ Dashboard
+            </a>
+
+            <a href="/customers/" class="active">
+                ♙ Customers
+            </a>
+
+            <a href="/jobs/">
+                ⚡ Service Jobs
+            </a>
+
+            <a href="/payments/">
+                ₹ Payments
+            </a>
+
+        </nav>
+
+        <!-- EDIT CUSTOMER FORM -->
+
+        <h2>Update Customer Information</h2>
+
+        <form
+            action="/customers/edit/{{ customer.id }}"
+            method="post"
+            class="add-customer-form"
+        >
+
+            <!-- CUSTOMER NAME -->
+
+            <label>Customer Name *</label>
+
+            <input
+                type="text"
+                name="name"
+                value="{{ customer.name }}"
+                placeholder="Enter customer name"
+                required
+            >
+
+            <!-- PHONE NUMBER -->
+
+            <label>Phone Number *</label>
+
+            <input
+                type="tel"
+                name="phone"
+                value="{{ customer.phone }}"
+                placeholder="Enter phone number"
+                pattern="[0-9]{10}"
+                maxlength="10"
+                required
+            >
+
+            <!-- CUSTOMER ADDRESS -->
+
+            <label>Customer Address *</label>
+
+            <textarea
+                name="address"
+                placeholder="Enter customer address"
+                required
+            >{{ customer.address }}</textarea>
+
+            <!-- BUTTONS -->
+
+            <div class="form-actions">
+
+                <button type="submit">
+                    Save Changes
+                </button>
+
+                <a href="/customers/" class="cancel-button">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+        <!-- PROFESSIONAL FOOTER -->
+
+        <footer class="main-footer">
+
+            <a href="/dashboard/" class="back-dashboard">
+                ← Back to Dashboard
+            </a>
+
+            <p>Electrician Service Management System</p>
+
+            <span>Manage your business efficiently.</span>
+
+        </footer>
+
+    </div>
+
+</body>
+
+</html>

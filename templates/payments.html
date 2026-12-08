@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Management | Electrician Service Management</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/styles.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Navigation -->
+    <nav class="main-navigation">
+        <a href="/dashboard/">Dashboard</a>
+        <a href="/customers/">Customers</a>
+        <a href="/jobs/">Service Jobs</a>
+        <a href="/payments/" class="active">Payments</a>
+    </nav>
+
+    <!-- Page Heading -->
+    <header class="payment-page-header">
+        <h1>Payment Management</h1>
+        <p>Manage customer payments and track collected revenue.</p>
+    </header>
+
+    <!-- Summary Cards -->
+    <section class="payment-summary">
+
+        <div class="payment-summary-card revenue-card">
+            <div class="summary-icon">₹</div>
+            <div>
+                <h3>Total Revenue Collected</h3>
+                <h2>₹{{ "%.2f"|format(total_revenue) }}</h2>
+            </div>
+        </div>
+
+        <div class="payment-summary-card transactions-card">
+            <div class="summary-icon">↗</div>
+            <div>
+                <h3>Payment Transactions</h3>
+                <h2>{{ payments|length }}</h2>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Add Payment Form -->
+    <section class="payment-section">
+
+        <div class="payment-section-heading">
+            <h2>Add New Payment</h2>
+            <p>Enter the payment details below.</p>
+        </div>
+
+        <form action="/payments/" method="POST" class="payment-form">
+
+            <div class="payment-form-grid">
+
+                <div class="payment-form-group full-width">
+                    <label for="job_id">Select Service Job</label>
+
+                    <select name="job_id" id="job_id" required>
+                        <option value="">-- Select Service Job --</option>
+
+                        {% for job, customer in jobs %}
+                        <option value="{{ job.id }}">
+                            Job #{{ job.id }} - {{ customer.name }} - {{ job.service_type }}
+                        </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+                <div class="payment-form-group">
+                    <label for="amount">Payment Amount (₹)</label>
+
+                    <input
+                        type="number"
+                        id="amount"
+                        name="amount"
+                        placeholder="Enter payment amount"
+                        min="0.01"
+                        step="0.01"
+                        required
+                    >
+                </div>
+
+                <div class="payment-form-group">
+                    <label for="payment_method">Payment Method</label>
+
+                    <select
+                        name="payment_method"
+                        id="payment_method"
+                        required
+                    >
+                        <option value="">-- Select Method --</option>
+                        <option value="Cash">Cash</option>
+                        <option value="UPI">UPI</option>
+                        <option value="PhonePe">PhonePe</option>
+                        <option value="Google Pay">Google Pay</option>
+                        <option value="Bank Transfer">Bank Transfer</option>
+                        <option value="Card">Card</option>
+                    </select>
+                </div>
+
+                <div class="payment-form-group full-width">
+                    <label for="payment_date">Payment Date</label>
+
+                    <input
+                        type="date"
+                        id="payment_date"
+                        name="payment_date"
+                        required
+                    >
+                </div>
+
+            </div>
+
+            <button type="submit" class="payment-submit">
+                + Add Payment
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- Payment History -->
+    <section class="payment-section history-section">
+
+        <div class="payment-section-heading">
+            <h2>Payment History</h2>
+            <p>View and manage all recorded customer payments.</p>
+        </div>
+
+        <div class="payment-table-wrapper">
+
+            <table class="payment-table">
+
+                <thead>
+                    <tr>
+                        <th>Payment ID</th>
+                        <th>Customer</th>
+                        <th>Service Job</th>
+                        <th>Amount</th>
+                        <th>Method</th>
+                        <th>Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for payment, job, customer in payments %}
+                    <tr>
+                        <td>#{{ payment.id }}</td>
+
+                        <td class="payment-customer">
+                            {{ customer.name }}
+                        </td>
+
+                        <td>{{ job.service_type }}</td>
+
+                        <td class="payment-amount">
+                            ₹{{ "%.2f"|format(payment.amount) }}
+                        </td>
+
+                        <td>
+                            <span class="payment-method">
+                                {{ payment.payment_method }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {{ payment.payment_date.strftime('%d-%m-%Y') if payment.payment_date else '-' }}
+                        </td>
+
+                        <td class="payment-actions">
+
+                            <a
+                                href="/payments/edit/{{ payment.id }}"
+                                class="payment-edit"
+                            >
+                                Edit
+                            </a>
+
+                            <form
+                                action="/payments/delete/{{ payment.id }}"
+                                method="POST"
+                                onsubmit="return confirm('Are you sure you want to delete this payment?');"
+                            >
+                                <button
+                                    type="submit"
+                                    class="payment-delete"
+                                >
+                                    Delete
+                                </button>
+                            </form>
+
+                        </td>
+                    </tr>
+
+                    {% else %}
+                    <tr>
+                        <td colspan="7" class="empty-message">
+                            No payment records found. Add your first payment above.
+                        </td>
+                    </tr>
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer class="payment-footer">
+        <p>Electrician Service Management System</p>
+    </footer>
+
+</div>
+
+</body>
+</html>

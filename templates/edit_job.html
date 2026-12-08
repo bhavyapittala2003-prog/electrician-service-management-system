@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Service Job | Electrician Service Management</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/styles.css') }}">
+
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- PAGE HEADING -->
+
+        <h1>Edit Service Job</h1>
+
+        <!-- PROFESSIONAL NAVIGATION -->
+
+        <nav class="main-navigation">
+
+            <a href="/dashboard/">
+                ▦ Dashboard
+            </a>
+
+            <a href="/customers/">
+                ♙ Customers
+            </a>
+
+            <a href="/jobs/" class="active">
+                ⚡ Service Jobs
+            </a>
+
+            <a href="/payments/">
+                ₹ Payments
+            </a>
+
+        </nav>
+
+        <!-- EDIT JOB FORM -->
+
+        <h2>Update Service Job Details</h2>
+
+        <form
+            action="/jobs/edit/{{ job.id }}"
+            method="post"
+            class="add-customer-form"
+        >
+
+            <!-- SELECT CUSTOMER -->
+
+            <label>Select Customer *</label>
+
+            <select name="customer_id" required>
+
+                {% for customer in customers %}
+
+                <option
+                    value="{{ customer.id }}"
+                    {% if customer.id == job.customer_id %}selected{% endif %}
+                >
+
+                    {{ customer.name }} - {{ customer.phone }}
+
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+            <!-- SERVICE TYPE -->
+
+            <label>Service Type *</label>
+
+            <input
+                type="text"
+                name="service_type"
+                value="{{ job.service_type }}"
+                placeholder="Enter service type"
+                required
+            >
+
+            <!-- DESCRIPTION -->
+
+            <label>Service Description *</label>
+
+            <textarea
+                name="description"
+                placeholder="Enter service details"
+                required
+            >{{ job.description }}</textarea>
+
+            <!-- APPOINTMENT DATE -->
+
+            <label>Appointment Date *</label>
+
+            <input
+                type="date"
+                name="appointment_date"
+                value="{{ job.appointment_date.strftime('%Y-%m-%d') }}"
+                required
+            >
+
+            <!-- JOB STATUS -->
+
+            <label>Job Status *</label>
+
+            <select name="status" required>
+
+                <option
+                    value="Pending"
+                    {% if job.status == 'Pending' %}selected{% endif %}
+                >
+                    Pending
+                </option>
+
+                <option
+                    value="In Progress"
+                    {% if job.status == 'In Progress' %}selected{% endif %}
+                >
+                    In Progress
+                </option>
+
+                <option
+                    value="Completed"
+                    {% if job.status == 'Completed' %}selected{% endif %}
+                >
+                    Completed
+                </option>
+
+            </select>
+
+            <!-- BUTTONS -->
+
+            <div class="form-actions">
+
+                <button type="submit">
+                    Save Changes
+                </button>
+
+                <a href="/jobs/" class="cancel-button">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+        <!-- PROFESSIONAL FOOTER -->
+
+        <footer class="main-footer">
+
+            <a href="/dashboard/" class="back-dashboard">
+                ← Back to Dashboard
+            </a>
+
+            <p>Electrician Service Management System</p>
+
+            <span>Manage your business efficiently.</span>
+
+        </footer>
+
+    </div>
+
+</body>
+
+</html>
